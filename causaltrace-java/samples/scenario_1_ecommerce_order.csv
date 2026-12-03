@@ -1,0 +1,6 @@
+id,name,event_type,description,timestamp,source_component,severity,process_id,related_event_ids,component_state
+EVT-ECOM-01,Customer clicks Place Order,SERVICE_START,Customer submits checkout cart on the Shopping Website.,2026-12-01T10:15:00Z,Shopping Website,INFO,web-checkout-1,,NOMINAL
+EVT-ECOM-02,Payment verification starts,DEPENDENCY_CHECK,Payment Service initiates authorization hold check for the customer card.,2026-12-01T10:15:03Z,Payment Service,INFO,pay-worker-2,EVT-ECOM-01,NOMINAL
+EVT-ECOM-03,Stock availability is requested,DEPENDENCY_CHECK,Order flow requests real-time SKU reservation from Inventory Service.,2026-12-01T10:15:06Z,Inventory Service,LOW,inv-api-3,EVT-ECOM-02,NOMINAL
+EVT-ECOM-04,Inventory service response times out,TIMEOUT,Inventory Service failed to respond within the 5000ms SLA during stock reservation.,2026-12-01T10:15:14Z,Inventory Service,CRITICAL,inv-api-3,EVT-ECOM-03,FAILED
+EVT-ECOM-05,Order creation fails,ERROR,Order Service aborts order creation because stock confirmation was not received.,2026-12-01T10:15:16Z,Order Service,CRITICAL,order-core-4,EVT-ECOM-04,FAILED

@@ -1,0 +1,65 @@
+{
+  "scenario": "Scenario 3: ATM Cash Withdrawal Failure (Banking Domain)",
+  "notes": "Do not assume money was or was not deducted without external bank confirmation evidence.",
+  "events": [
+    {
+      "id": "EVT-BANK-01",
+      "name": "Customer inserts ATM card",
+      "eventType": "SERVICE_START",
+      "description": "ATM System reads EMV chip and initializes withdrawal session.",
+      "timestamp": "2026-12-01T11:30:00Z",
+      "sourceComponent": "ATM System",
+      "severity": "INFO",
+      "processId": "atm-term-1",
+      "componentState": "NOMINAL"
+    },
+    {
+      "id": "EVT-BANK-02",
+      "name": "PIN is verified",
+      "eventType": "DEPENDENCY_CHECK",
+      "description": "Authentication Service validates encrypted PIN block successfully.",
+      "timestamp": "2026-12-01T11:30:04Z",
+      "sourceComponent": "Authentication Service",
+      "severity": "INFO",
+      "processId": "pin-auth-2",
+      "relatedEventIds": ["EVT-BANK-01"],
+      "componentState": "NOMINAL"
+    },
+    {
+      "id": "EVT-BANK-03",
+      "name": "Withdrawal request is submitted",
+      "eventType": "STATE_CHANGE",
+      "description": "ATM System dispatches ISO-8583 cash withdrawal authorization request.",
+      "timestamp": "2026-12-01T11:30:07Z",
+      "sourceComponent": "ATM System",
+      "severity": "LOW",
+      "processId": "atm-term-1",
+      "relatedEventIds": ["EVT-BANK-02"],
+      "componentState": "NOMINAL"
+    },
+    {
+      "id": "EVT-BANK-04",
+      "name": "Bank server communication times out",
+      "eventType": "TIMEOUT",
+      "description": "Bank Server did not acknowledge the withdrawal authorization request within timeout window.",
+      "timestamp": "2026-12-01T11:30:22Z",
+      "sourceComponent": "Bank Server",
+      "severity": "CRITICAL",
+      "processId": "bank-core-4",
+      "relatedEventIds": ["EVT-BANK-03"],
+      "componentState": "FAILED"
+    },
+    {
+      "id": "EVT-BANK-05",
+      "name": "Withdrawal transaction fails",
+      "eventType": "ERROR",
+      "description": "ATM System cancels cash dispense. Account deduction status is UNRESOLVED pending bank reconciliation evidence.",
+      "timestamp": "2026-12-01T11:30:24Z",
+      "sourceComponent": "ATM System",
+      "severity": "CRITICAL",
+      "processId": "atm-term-1",
+      "relatedEventIds": ["EVT-BANK-04"],
+      "componentState": "PENDING"
+    }
+  ]
+}

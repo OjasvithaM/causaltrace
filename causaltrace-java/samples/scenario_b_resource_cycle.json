@@ -1,0 +1,64 @@
+{
+  "scenario": "Scenario B: Resource Dependency Problem (Cycle)",
+  "events": [
+    {
+      "id": "EVT-B01",
+      "name": "Inventory Cache Lock Acquired",
+      "eventType": "RESOURCE_LOCK",
+      "description": "Cache coordinator acquired exclusive shard lock L-88.",
+      "timestamp": "2026-11-19T09:30:00Z",
+      "sourceComponent": "cache-service",
+      "severity": "MEDIUM",
+      "processId": "pid-701",
+      "componentState": "DEGRADED"
+    },
+    {
+      "id": "EVT-B02",
+      "name": "Billing Ledger Wait State",
+      "eventType": "RESOURCE_LOCK",
+      "description": "Billing service acquired ledger lock L-92 and requested cache shard L-88.",
+      "timestamp": "2026-11-19T09:30:05Z",
+      "sourceComponent": "billing-service",
+      "severity": "HIGH",
+      "processId": "pid-702",
+      "relatedEventIds": ["EVT-B01"],
+      "componentState": "DEGRADED"
+    },
+    {
+      "id": "EVT-B03",
+      "name": "Auth Session Mutex Wait",
+      "eventType": "RESOURCE_LOCK",
+      "description": "Auth session manager acquired mutex M-14 and waited on Billing ledger lock L-92.",
+      "timestamp": "2026-11-19T09:30:11Z",
+      "sourceComponent": "auth-service",
+      "severity": "HIGH",
+      "processId": "pid-703",
+      "relatedEventIds": ["EVT-B02"],
+      "componentState": "DEGRADED"
+    },
+    {
+      "id": "EVT-B04",
+      "name": "Deadlock Watchdog Timeout",
+      "eventType": "TIMEOUT",
+      "description": "Deadlock monitor flagged mutual circular wait across Cache -> Billing -> Auth -> Cache.",
+      "timestamp": "2026-11-19T09:30:18Z",
+      "sourceComponent": "watchdog-daemon",
+      "severity": "CRITICAL",
+      "processId": "pid-799",
+      "relatedEventIds": ["EVT-B01", "EVT-B02", "EVT-B03"],
+      "componentState": "FAILED"
+    },
+    {
+      "id": "EVT-B05",
+      "name": "Cluster Transaction Abort",
+      "eventType": "ERROR",
+      "description": "Distributed transaction coordinator aborted pending batch commits.",
+      "timestamp": "2026-11-19T09:30:24Z",
+      "sourceComponent": "tx-coordinator",
+      "severity": "CRITICAL",
+      "processId": "pid-800",
+      "relatedEventIds": ["EVT-B04"],
+      "componentState": "FAILED"
+    }
+  ]
+}

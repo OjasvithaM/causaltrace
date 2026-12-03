@@ -1,0 +1,7 @@
+id,name,event_type,description,timestamp,source_component,severity,process_id,related_event_ids,component_state
+EVT-A01,Gateway Boot & Route Sync,SERVICE_START,API Gateway initialized routing table and health probes.,2026-11-18T14:00:00Z,api-gateway,INFO,pid-101,,NOMINAL
+EVT-A02,Auth Token Verification Timeout,TIMEOUT,Auth-Service failed to respond within 2000ms SLA.,2026-11-18T14:00:08Z,auth-service,CRITICAL,pid-204,EVT-A01,FAILED
+EVT-A03,Order Worker Fallback Queue Spike,STATE_CHANGE,Order worker queued unverified requests awaiting auth retry.,2026-11-18T14:00:14Z,order-worker,HIGH,pid-305,EVT-A02,DEGRADED
+EVT-A04,DB Connection Pool Exhaustion,RESOURCE_LOCK,All 64 checkout database connections held by stalled transactions.,2026-11-18T14:00:22Z,postgres-pool,HIGH,pid-410,EVT-A03,DEGRADED
+EVT-A05,Payment Adapter Circuit Open,DEPENDENCY_CHECK,Circuit breaker tripped after 5 consecutive DB lock timeouts.,2026-11-18T14:00:29Z,payment-adapter,HIGH,pid-512,EVT-A04,DEGRADED
+EVT-A06,Checkout Service 503 Outage,ERROR,Checkout endpoint returned HTTP 503 Service Unavailable.,2026-11-18T14:00:35Z,checkout-api,CRITICAL,pid-601,EVT-A05,FAILED

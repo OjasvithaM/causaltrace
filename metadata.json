@@ -1,0 +1,6 @@
+{
+  "name": "CausalTrace",
+  "description": "The Digital Event Investigation & Counterfactual Simulation Laboratory — Java 17 Swing, SQLite, graph algorithms, root cause analysis, and counterfactual replay.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

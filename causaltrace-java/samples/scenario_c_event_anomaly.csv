@@ -1,0 +1,8 @@
+id,name,event_type,description,timestamp,source_component,severity,process_id,related_event_ids,component_state
+EVT-C01,Telemetry Stream Connected,SERVICE_START,Edge collector established TLS stream.,2026-11-20T16:45:00Z,edge-collector,INFO,pid-901,,NOMINAL
+EVT-C02,Collector Heartbeat OK,HEARTBEAT,Regular 5s heartbeat acknowledged.,2026-11-20T16:45:05Z,edge-collector,INFO,pid-901,EVT-C01,NOMINAL
+EVT-C03,Post-Blackout Ingestion Retry #1,TIMEOUT,Ingestion worker retried after 42s telemetry silence.,2026-11-20T16:45:47Z,ingestion-worker,MEDIUM,pid-905,EVT-C02,DEGRADED
+EVT-C04,Ingestion Retry Burst #2,TIMEOUT,Worker retry attempt #2 timed out.,2026-11-20T16:45:50Z,ingestion-worker,HIGH,pid-905,EVT-C03,DEGRADED
+EVT-C05,Ingestion Retry Burst #3,TIMEOUT,Worker retry attempt #3 timed out.,2026-11-20T16:45:53Z,ingestion-worker,HIGH,pid-905,EVT-C04,DEGRADED
+EVT-C06,Ingestion Retry Burst #4,TIMEOUT,Worker retry attempt #4 hit backoff limit.,2026-11-20T16:45:56Z,ingestion-worker,HIGH,pid-905,EVT-C05,DEGRADED
+EVT-C07,Storage Broker Unhandled Crash,ERROR,Storage broker terminated unexpectedly without prior heartbeat.,2026-11-20T16:46:02Z,storage-broker,CRITICAL,pid-920,EVT-C06,FAILED

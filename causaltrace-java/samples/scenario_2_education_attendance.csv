@@ -1,0 +1,6 @@
+id,name,event_type,description,timestamp,source_component,severity,process_id,related_event_ids,component_state
+EVT-EDU-01,Student scans QR code,SERVICE_START,Student scans classroom session QR code using the mobile Attendance App.,2026-12-01T09:00:00Z,Attendance App,INFO,mobile-qr-1,,NOMINAL
+EVT-EDU-02,Student details are verified,DEPENDENCY_CHECK,Authentication Service confirms student enrollment and valid session token.,2026-12-01T09:00:02Z,Authentication Service,INFO,auth-edu-2,EVT-EDU-01,NOMINAL
+EVT-EDU-03,Attendance record is submitted,STATE_CHANGE,Attendance Service receives verified mark-present payload for persistence.,2026-12-01T09:00:04Z,Attendance Service,LOW,att-svc-3,EVT-EDU-02,NOMINAL
+EVT-EDU-04,Database connection fails,ERROR,Attendance Database connection pool rejected write due to unreachable primary host.,2026-12-01T09:00:08Z,Attendance Database,CRITICAL,att-db-4,EVT-EDU-03,FAILED
+EVT-EDU-05,Attendance is not updated,ERROR,College Portal displays stale attendance count because persistence failed.,2026-12-01T09:00:10Z,College Portal,HIGH,portal-ui-5,EVT-EDU-04,FAILED
